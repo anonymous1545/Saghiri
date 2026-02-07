@@ -1,0 +1,195 @@
+<?php
+session_start();
+
+/* ================= CONFIG ================= */
+$USER = "admin";
+$PASS = "1949@.com";
+
+/* ================= LOGIC ================= */
+if(isset($_POST['login'])){
+    if($_POST['username']===$USER && $_POST['password']===$PASS){
+        $_SESSION['auth'] = true;
+    } else {
+        $error = "Invalid credentials ❌";
+    }
+}
+
+if(isset($_GET['logout'])){
+    session_destroy();
+    header("Location: index.php");
+    exit;
+}
+
+$auth = isset($_SESSION['auth']) && $_SESSION['auth']===true;
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Project</title>
+
+<style>
+/* ===== GLOBAL ===== */
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    background:radial-gradient(circle at top,#050505,#000);
+    font-family:'Segoe UI',Arial,sans-serif;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    width:360px;
+    background:rgba(15,15,15,0.95);
+    border-radius:16px;
+    padding:35px;
+    box-shadow:0 0 40px rgba(0,255,255,0.15);
+    border:1px solid rgba(0,255,255,0.1);
+}
+
+/* ===== TITLES ===== */
+.title{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+.subtitle{
+    font-size:13px;
+    opacity:0.6;
+    margin-bottom:25px;
+}
+
+/* ===== INPUTS ===== */
+.field{
+    margin-bottom:15px;
+}
+input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    background:#0c0c0c;
+    color:white;
+    border:1px solid rgba(0,255,255,0.15);
+}
+
+/* ===== BUTTON ===== */
+.btn{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(90deg,#00f5ff,#00bcd4);
+    color:black;
+    font-weight:bold;
+    transition:0.3s;
+}
+.btn:hover{opacity:0.85;}
+
+/* ===== ERROR ===== */
+.error{
+    color:#ff4d4d;
+    font-size:13px;
+    margin-top:10px;
+}
+
+/* ===== DASHBOARD ===== */
+.bravo{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.area{
+    margin:15px 0;
+    padding:12px;
+    border-radius:8px;
+    background:#050505;
+    border:1px solid rgba(0,255,255,0.1);
+    font-size:14px;
+}
+
+/* ===== EMOJI ANIMATION ===== */
+.emoji{
+    font-size:48px;
+    position:relative;
+    animation: fall 1.6s infinite;
+}
+@keyframes fall{
+    0%{top:-40px;opacity:1}
+    100%{top:160px;opacity:0}
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    margin-top:20px;
+    font-size:11px;
+    opacity:0.4;
+    text-align:center;
+}
+
+.logout{
+    display:inline-block;
+    margin-top:15px;
+    font-size:13px;
+    color:#00f5ff;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<?php if(!$auth): ?>
+<!-- ================= LOGIN PAGE ================= -->
+<div class="container">
+    <div class="title">Secure Access 🔐</div>
+    <div class="subtitle">Protected System Demo</div>
+
+    <form method="POST">
+        <div class="field">
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+        <div class="field">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <button class="btn" type="submit" name="login">Login</button>
+    </form>
+
+    <?php if(isset($error)) echo "<div class='error'>$error</div>"; ?>
+
+    <div class="footer">Secure Project • Demo Version</div>
+</div>
+
+<?php else: ?>
+<!-- ================= DASHBOARD PAGE ================= -->
+<div class="container">
+    <div class="bravo">Bravo 🎉</div>
+    <div class="emoji">🎉</div>
+
+    <div class="area">
+        Welcome to the secure area.<br>
+        Access successfully granted.
+    </div>
+
+    <div class="area">
+        System Status: <span style="color:#00ff9c;">SECURED</span><br>
+        Session: ACTIVE<br>
+        Mode: PROTECTED
+    </div>
+
+    <a class="logout" href="?logout=1">Logout</a>
+
+    <div class="footer">Secure System • Access Control</div>
+</div>
+<?php endif; ?>
+
+</body>
+</html>
